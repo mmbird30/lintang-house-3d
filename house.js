@@ -271,8 +271,8 @@ const house = (() => {
       triangle(pts[i][j],pts[i+1][k],pts[i][k],mat,[ns[i][j],ns[i+1][k],ns[i][k]]);
     }
   }
-  function tree(x,y,s) {
-    stick([x,y,-.31],[x+.03,y,2.12*s],.105*s,'bark',9,.052*s);
+  function tree(x,y,s,grade=-.31) {
+    stick([x,y,grade],[x+.03,y,2.12*s],.105*s,'bark',9,.052*s);
     for(let i=0;i<9;i++){
       const angle=i*2.4,spread=(i>5?.48:.96)*s,dx=Math.cos(angle)*spread,dy=Math.sin(angle)*spread;
       const h=(2.08+i*.155)*s;
@@ -285,5 +285,9 @@ const house = (() => {
     for(let i=0;i<16;i++){const xx=x+(rand()-.5)*2.2,yy=y+(rand()-.5)*.81; const r=.14+rand()*.20;
       crown(xx,yy,-.30+r*.39,r,r*.85,r*.85,i%4?'shrub':'leaf');}
   }
+  // Context only for the eye-level views. The opposite bank is illustrative.
+  layer='pondBank';
+  for(const [x,y,size] of [[-5.2,-18.70,1.15],[-2.2,-20.30,.82],[12.5,-22.7,.84],[15.1,-22.0,1.22],[18.4,-23.8,.96]])
+    tree(x,y,size,-.512);
   return {chunks:[...chunks.values()],materials,labels,openings,world};
 })();
